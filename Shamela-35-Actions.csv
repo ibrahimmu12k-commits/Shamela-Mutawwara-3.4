@@ -1,0 +1,83 @@
+﻿المعرف,السطح,مرجع برمجي أو اسم محلي,تسمية ثابتة أو وصف عند توفره,حدث أو مدخل,المعالج في المصدر,المصدر عند 26cf85e,حالة الاختبار,النسخة قبل,النسخة بعد,طريقة التفعيل,الحالة والبيانات,المسار قبل,المسار بعد,النص والتلميح والاسم الميسر قبل وبعد,الاختصار والنطاق قبل وبعد,التفعيل والرؤية والتأشير والافتراضي والمجموعة قبل وبعد,المالك والتركيز قبل وبعد,النتيجة قبل,النتيجة بعد,الاستدعاءات قبل,الاستدعاءات بعد,الأثر الجانبي قبل وبعد,الدليل,الحكم
+UI-001,التصحيحات,chk_enabled,تفعيل طبقة التصحيح الإملائي لهذا الكتاب (عند التعطيل يُسترجع النص الخام فوراً دون إعادة OCR),clicked,self._toggle_layer3,app/win/64/112/lib/shamela_ext/ui_add_books.py#L411,T11,,,,,,,,,,,,,,,,,غير مختبر
+UI-002,التصحيحات,btn_approve,اعتماد المحدد,clicked,self._approve_selected,app/win/64/112/lib/shamela_ext/ui_add_books.py#L438,T11,,,,,,,,,,,,,,,,,غير مختبر
+UI-003,التصحيحات,btn_undo_one,التراجع عن المحدد,clicked,self._undo_selected,app/win/64/112/lib/shamela_ext/ui_add_books.py#L439,T11,,,,,,,,,,,,,,,,,غير مختبر
+UI-004,التصحيحات,btn_undo_all,التراجع عن جميع التصحيحات,clicked,self._undo_all,app/win/64/112/lib/shamela_ext/ui_add_books.py#L440,T11,,,,,,,,,,,,,,,,,غير مختبر
+UI-005,التصحيحات,btn_close,إغلاق,clicked,self.close,app/win/64/112/lib/shamela_ext/ui_add_books.py#L441,T11,,,,,,,,,,,,,,,,,غير مختبر
+UI-006,الإضافة العامة,combo,,currentIndexChanged,self._refresh_hw_banner,app/win/64/112/lib/shamela_ext/ui_add_books.py#L571,T09,,,,,,,,,,,,,,,,,غير مختبر
+UI-007,الإضافة العامة,tabs,,currentChanged,self._refresh_hw_banner,app/win/64/112/lib/shamela_ext/ui_add_books.py#L621,T09,,,,,,,,,,,,,,,,,غير مختبر
+UI-008,إضافة مفردة,rb,,toggled,self._update_import_fields,app/win/64/112/lib/shamela_ext/ui_add_books.py#L645,T09,,,,,,,,,,,,,,,,,غير مختبر
+UI-009,إضافة مفردة,btn_imp_pdf,اختيار...,clicked,self._pick_import_pdf,app/win/64/112/lib/shamela_ext/ui_add_books.py#L658,T09,,,,,,,,,,,,,,,,,غير مختبر
+UI-010,إضافة مفردة,btn_imp_txt,اختيار...,clicked,self._pick_import_txt,app/win/64/112/lib/shamela_ext/ui_add_books.py#L667,T09,,,,,,,,,,,,,,,,,غير مختبر
+UI-011,إضافة مفردة,chk_imp_skip_ms,,toggled,self._on_skip_ms_toggled,app/win/64/112/lib/shamela_ext/ui_add_books.py#L682,T09,,,,,,,,,,,,,,,,,غير مختبر
+UI-012,إضافة مفردة,btn_imp_start,بدء الإضافة والفهرسة,clicked,self._start_import,app/win/64/112/lib/shamela_ext/ui_add_books.py#L736,T09,,,,,,,,,,,,,,,,,غير مختبر
+UI-013,إضافة مفردة,btn_imp_pause,إيقاف مؤقت (حفظ نقطة الاستئناف),clicked,self._request_pause,app/win/64/112/lib/shamela_ext/ui_add_books.py#L737,T09,,,,,,,,,,,,,,,,,غير مختبر
+UI-014,إضافة مفردة,btn_imp_review,مراجعة التصحيحات,clicked,lambda: self._open_review(self._last_import_uid),app/win/64/112/lib/shamela_ext/ui_add_books.py#L738,T09,,,,,,,,,,,,,,,,,غير مختبر
+UI-015,إضافة مفردة,btn_imp_open,فتح الكتاب في الشاملة,clicked,self._open_imported_book,app/win/64/112/lib/shamela_ext/ui_add_books.py#L739,T09,,,,,,,,,,,,,,,,,غير مختبر
+UI-016,دفعة,btn_batch_pick_dir,اختيار مجلد...,clicked,self._pick_batch_folder,app/win/64/112/lib/shamela_ext/ui_add_books.py#L764,T10,,,,,,,,,,,,,,,,,غير مختبر
+UI-017,دفعة,btn_batch_rescan,إعادة الفحص,clicked,self._rescan_current_batch_folder,app/win/64/112/lib/shamela_ext/ui_add_books.py#L767,T10,,,,,,,,,,,,,,,,,غير مختبر
+UI-018,دفعة,chk_batch_subfolders,تضمين المجلدات الفرعية,toggled,self._on_batch_scan_option_changed,app/win/64/112/lib/shamela_ext/ui_add_books.py#L779,T10,,,,,,,,,,,,,,,,,غير مختبر
+UI-019,دفعة,chk_batch_subfolder_author,استنتاج اسم المؤلف من اسم المجلد الفرعي (إن لم يُحدّد مؤلف عام),toggled,self._on_batch_subfolder_author_toggled,app/win/64/112/lib/shamela_ext/ui_add_books.py#L782,T10,,,,,,,,,,,,,,,,,غير مختبر
+UI-020,دفعة,chk_batch_skip_ms,,toggled,self._on_skip_ms_toggled,app/win/64/112/lib/shamela_ext/ui_add_books.py#L797,T10,,,,,,,,,,,,,,,,,غير مختبر
+UI-021,دفعة,btn_batch_select_all,تحديد الكل,clicked,lambda: self._set_all_batch_checks(True),app/win/64/112/lib/shamela_ext/ui_add_books.py#L822,T10,,,,,,,,,,,,,,,,,غير مختبر
+UI-022,دفعة,btn_batch_clear_sel,إلغاء التحديد,clicked,lambda: self._set_all_batch_checks(False),app/win/64/112/lib/shamela_ext/ui_add_books.py#L825,T10,,,,,,,,,,,,,,,,,غير مختبر
+UI-023,دفعة,tbl_batch,,itemSelectionChanged,self._update_batch_selected_book_actions,app/win/64/112/lib/shamela_ext/ui_add_books.py#L843,T10,,,,,,,,,,,,,,,,,غير مختبر
+UI-024,دفعة,tbl_batch,,itemChanged,self._on_batch_table_item_changed,app/win/64/112/lib/shamela_ext/ui_add_books.py#L844,T10,,,,,,,,,,,,,,,,,غير مختبر
+UI-025,دفعة,btn_batch_start,بدء تحويل وإضافة الكتب المحددة,clicked,self._start_batch_folder_import,app/win/64/112/lib/shamela_ext/ui_add_books.py#L886,T10,,,,,,,,,,,,,,,,,غير مختبر
+UI-026,دفعة,btn_batch_pause,إيقاف مؤقت آمن (حفظ نقاط الاستئناف),clicked,self._request_pause,app/win/64/112/lib/shamela_ext/ui_add_books.py#L887,T10,,,,,,,,,,,,,,,,,غير مختبر
+UI-027,دفعة,btn_batch_review_sel,مراجعة تصحيحات الكتاب المحدد,clicked,self._review_selected_batch_book,app/win/64/112/lib/shamela_ext/ui_add_books.py#L888,T10,,,,,,,,,,,,,,,,,غير مختبر
+UI-028,دفعة,btn_batch_open_sel,فتح الكتاب المحدد في الشاملة,clicked,self._open_selected_batch_book,app/win/64/112/lib/shamela_ext/ui_add_books.py#L889,T10,,,,,,,,,,,,,,,,,غير مختبر
+UI-029,تحويل,btn_conv_pdf,اختيار...,clicked,self._pick_conv_pdf,app/win/64/112/lib/shamela_ext/ui_add_books.py#L911,T11,,,,,,,,,,,,,,,,,غير مختبر
+UI-030,تحويل,btn_conv_txt,حفظ باسم...,clicked,self._pick_conv_out_txt,app/win/64/112/lib/shamela_ext/ui_add_books.py#L918,T11,,,,,,,,,,,,,,,,,غير مختبر
+UI-031,تحويل,chk_conv_skip_ms,,toggled,self._on_skip_ms_toggled,app/win/64/112/lib/shamela_ext/ui_add_books.py#L934,T11,,,,,,,,,,,,,,,,,غير مختبر
+UI-032,تحويل,btn_conv_start,بدء التحويل (أو الاستئناف),clicked,self._start_convert_only,app/win/64/112/lib/shamela_ext/ui_add_books.py#L959,T11,,,,,,,,,,,,,,,,,غير مختبر
+UI-033,تحويل,btn_conv_pause,إيقاف مؤقت,clicked,self._request_pause,app/win/64/112/lib/shamela_ext/ui_add_books.py#L960,T11,,,,,,,,,,,,,,,,,غير مختبر
+UI-034,تحويل,btn_conv_review,مراجعة التصحيحات,clicked,self._review_converted_txt,app/win/64/112/lib/shamela_ext/ui_add_books.py#L961,T11,,,,,,,,,,,,,,,,,غير مختبر
+UI-035,التنزيل,table,,customContextMenuRequested,self._on_table_context_menu,app/win/64/112/lib/shamela_ext/abl_bridge/downloader_ui.py#L714,T04,,,,,,,,,,,,,,,,,غير مختبر
+UI-036,التنزيل,table,,doubleClicked,self._on_row_double_clicked,app/win/64/112/lib/shamela_ext/abl_bridge/downloader_ui.py#L728,T04,,,,,,,,,,,,,,,,,غير مختبر
+UI-037,التنزيل,btn_dl_selected,تنزيل وتنصيب المحدد,clicked,self.download_selected,app/win/64/112/lib/shamela_ext/abl_bridge/downloader_ui.py#L763,T04,,,,,,,,,,,,,,,,,غير مختبر
+UI-038,التنزيل,btn_dl_all,تنزيل وتنصيب جميع الكتب,clicked,self.download_all_books,app/win/64/112/lib/shamela_ext/abl_bridge/downloader_ui.py#L764,T04,,,,,,,,,,,,,,,,,غير مختبر
+UI-039,التنزيل,btn_stop,إيقاف مؤقت,clicked,self.stop_download,app/win/64/112/lib/shamela_ext/abl_bridge/downloader_ui.py#L765,T04,,,,,,,,,,,,,,,,,غير مختبر
+UI-040,التنزيل,btn_open_book,فتح الكتاب في المكتبة,clicked,self.open_selected_book,app/win/64/112/lib/shamela_ext/abl_bridge/downloader_ui.py#L766,T04,,,,,,,,,,,,,,,,,غير مختبر
+UI-041,التنزيل,btn_evict_all,تفريغ المنزّلة,clicked,self.evict_all_downloaded_books,app/win/64/112/lib/shamela_ext/abl_bridge/downloader_ui.py#L767,T04,,,,,,,,,,,,,,,,,غير مختبر
+UI-042,التنزيل,chk_with_pdf,تحميل PDF مع الكتب,toggled,self.model.set_show_pdf_sizes,app/win/64/112/lib/shamela_ext/abl_bridge/downloader_ui.py#L768,T04,,,,,,,,,,,,,,,,,غير مختبر
+UI-043,التنزيل,search_edit,,textChanged,self._apply_filters,app/win/64/112/lib/shamela_ext/abl_bridge/downloader_ui.py#L791,T04,,,,,,,,,,,,,,,,,غير مختبر
+UI-044,التنزيل,status_combo,,currentIndexChanged,self._apply_filters,app/win/64/112/lib/shamela_ext/abl_bridge/downloader_ui.py#L792,T04,,,,,,,,,,,,,,,,,غير مختبر
+UI-045,التنزيل,vols_combo,,currentIndexChanged,self._apply_filters,app/win/64/112/lib/shamela_ext/abl_bridge/downloader_ui.py#L793,T04,,,,,,,,,,,,,,,,,غير مختبر
+UI-046,البحث بالمعنى,query_edit,,returnPressed,self.start_search,app/win/64/112/lib/shamela_ext/ui_semantic_book_search.py#L131,T06,,,,,,,,,,,,,,,,,غير مختبر
+UI-047,البحث بالمعنى,btn_search,بحث,clicked,self.start_search,app/win/64/112/lib/shamela_ext/ui_semantic_book_search.py#L136,T06,,,,,,,,,,,,,,,,,غير مختبر
+UI-048,البحث بالمعنى,results_list,,itemClicked,self._on_item_activated,app/win/64/112/lib/shamela_ext/ui_semantic_book_search.py#L166,T06,,,,,,,,,,,,,,,,,غير مختبر
+UI-049,البحث بالمعنى,results_list,,itemActivated,self._on_item_activated,app/win/64/112/lib/shamela_ext/ui_semantic_book_search.py#L167,T06,,,,,,,,,,,,,,,,,غير مختبر
+UI-050,الذكاء,toggle_btn,,toggled,self._on_toggled,app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L83,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-051,الذكاء,btn_open_plugins,فتح إضافات ChatGPT,clicked,"lambda: QDesktopServices.openUrl(QUrl(""https://chatgpt.com/plugins""))",app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L205,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-052,الذكاء,btn_copy_tp,نسخ نص الاختبار إلى الحافظة,clicked,lambda: QApplication.clipboard().setText(self.ed_test_prompt.toPlainText()),app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L285,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-053,الذكاء,btn_copy_toml,نسخ إعداد TOML لـ Codex,clicked,lambda: QApplication.clipboard().setText(self.ed_codex_toml.toPlainText()),app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L371,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-054,الذكاء,btn_copy_stdio,نسخ أمر STDIO المباشر,clicked,lambda: QApplication.clipboard().setText(self._build_stdio_cmdline()),app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L373,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-055,الذكاء,rb_desktop,تطبيق ChatGPT على هذا الجهاز (موصى به — بدون مفتاح API أو نفق),toggled,self._on_mode_radio_changed,app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L421,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-056,الذكاء,rb_tunnel,ChatGPT عبر الإنترنت (للمتصفح والمحادثات السحابية عبر النفق الرسمي),toggled,self._on_mode_radio_changed,app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L422,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-057,الذكاء,btn_connect,ربط المكتبة الآن,clicked,self._on_connect_clicked,app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L423,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-058,الذكاء,btn_disconnect,إيقاف الربط,clicked,"lambda: self.ctrl.send_action(""disconnect"")",app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L424,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-059,الذكاء,btn_diagnose,فحص وإصلاح,clicked,self._on_diagnose_clicked,app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L425,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-060,الذكاء,btn_test_conn,اختبار الربط مع ChatGPT,clicked,self._on_test_connection_clicked,app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L426,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-061,الذكاء,btn_save_tunnel,المرحلة ٣ — حفظ وفحص إعداد النفق,clicked,self._on_save_tunnel_clicked,app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L427,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-062,الذكاء,cmb_policy_channel,,currentIndexChanged,self._load_selected_channel_policy,app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L428,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-063,الذكاء,btn_save_policy,حفظ سياسة الخصوصية,clicked,self._on_save_policy_clicked,app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L429,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-064,الذكاء,chk_autoconnect,تشغيل الربط تلقائيًا مع فتح المكتبة,toggled,self._on_autoconnect_toggled,app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L430,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-065,الذكاء,btn_remove_plugin,إزالة إضافة سطح المكتب المحلية,clicked,self._on_remove_plugin_clicked,app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L431,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-066,الذكاء,btn_start_http,تشغيل HTTP المحلي,clicked,self._on_start_http_clicked,app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L432,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-067,الذكاء,btn_copy_bearer,نسخ رمز المصادقة (Bearer),clicked,self._on_copy_bearer_clicked,app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L433,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-068,الذكاء,btn_rotate_bearer,تدوير رمز المصادقة,clicked,self._on_rotate_bearer_clicked,app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L434,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-069,الذكاء,btn_forget_tunnel,نسيان بيانات اعتماد النفق,clicked,"lambda: self._on_forget_credentials(""tunnel"")",app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L435,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-070,الذكاء,btn_forget_all,مسح جميع بيانات اعتماد MCP,clicked,"lambda: self._on_forget_credentials(""all"")",app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L436,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-071,الذكاء,btn_export_diag,تصدير تقرير تشخيص منقّى من الأسرار,clicked,self._on_export_diag_clicked,app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L437,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-072,الذكاء,btn_open_tunnels,فتح إدارة الأنفاق,clicked,QDesktopServices.openUrl,app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L197,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-073,الذكاء,btn_open_keys,فتح مفاتيح التشغيل,clicked,QDesktopServices.openUrl,app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py#L201,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-074,الرئيسية,shamelaExtAddBooksButton,إضافة كتب,slot,_showAddBooksFromToolbar,app/win/64/112/lib/shamela_ext/bootstrap.py#L94,T03,,,,,,,,,,,,,,,,,غير مختبر
+UI-075,الرئيسية,UpdateToolbar,✓,goUpdate,_open_abl_downloader_for_window,app/win/64/112/lib/shamela_ext/bootstrap.py#L231,T02,,,,,,,,,,,,,,,,,غير مختبر
+UI-076,الرئيسية,UpdateChain,,goUpdate,_open_abl_downloader_for_window,app/win/64/112/lib/shamela_ext/bootstrap.py#L230,T02,,,,,,,,,,,,,,,,,غير مختبر
+UI-077,الرئيسية,_showAiSearchFromToolbar,الذكاء,استدعاء,_open_mcp_manager,app/win/64/112/lib/shamela_ext/bootstrap.py#L337,T12,,,,,,,,,,,,,,,,,غير مختبر
+UI-078,القارئ,shamelaExtSemanticSearchButton,معنى,slot,showSemanticSearch,app/win/64/112/lib/shamela_ext/ui_semantic_book_search.py#L290,T05,,,,,,,,,,,,,,,,,غير مختبر
+UI-079,الكتب,shamelaExtAddedBooksTabButton,المضافة,slot,showAddedBooks,app/win/64/112/lib/shamela_ext/ui_added_books_tab.py#L254,T07,,,,,,,,,,,,,,,,,غير مختبر
+UI-080,المضافة,act_delete,حذف الكتاب المضاف,menu.exec_,_confirm_and_delete,app/win/64/112/lib/shamela_ext/ui_added_books_tab.py#L172,T08,,,,,,,,,,,,,,,,,غير مختبر
+UI-081,الكتب,act_evict,إخلاء المساحة,menu.exec_,_on_ctx_menu,app/win/64/112/lib/shamela_ext/ui_book_context_menu.py#L74,T08,,,,,,,,,,,,,,,,,غير مختبر
+UI-082,التنزيل,AhlulbaytDownloadDialog,,closeEvent,closeEvent,app/win/64/112/lib/shamela_ext/abl_bridge/downloader_ui.py#L1254,T04,,,,,,,,,,,,,,,,,غير مختبر
