@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Non-Destructive Runtime Bootstrap for Al-Maktaba Al-Shamela Al-Mutawwara 3.4.
+"""Non-destructive runtime bootstrap for المكتبة الشيعية الشاملة 3.5.
 
 Preserves all existing features (Add Books PDF/TXT/OCR Pro, Local MCP Intelligence,
 Added Books Tab, Search Guard, Catalog Guard) while adding:
   1. Complete process, identity, shortcut, and update isolation from original Shamela
-     (AppUserModelID = 'Shamela.Modified.3.4', blocking shamela.ws auto-updates & shortcut hijacking).
+     (blocking shamela.ws auto-updates and shortcut hijacking).
   2. Binding Shamela's top-left Checkmark (✓) toolbar button (UpdateToolbar / Ctrl+U)
      to the Unified Multi-Volume Ahlulbayt Library Downloader & Native Installer.
 """
@@ -14,10 +14,21 @@ import os
 import sys
 import traceback
 
+from shamela_ext import ui_identity
+
 _bootstrapped = False
 
-APP_DISPLAY_NAME = "المكتبة الشاملة المطورة 3.4"
-APP_USER_MODEL_ID = "Shamela.Modified.3.4"
+APP_DISPLAY_NAME = ui_identity.DISPLAY_NAME
+APP_USER_MODEL_ID = ui_identity.APP_ID
+
+# Match only the main toolbar. Other views reuse authors.png for book metadata.
+_HIDDEN_MAIN_ICONS = frozenset((
+    ":/icons/authors.png",
+    ":/icons/memoirs.png",
+    ":/icons/annotation.png",
+    ":/icons/save2.png",
+    ":/icons/win.png",
+))
 
 
 def _isolate_process_identity_early():
@@ -31,6 +42,7 @@ def _isolate_process_identity_early():
         winidentity.retarget = lambda *a, **kw: None
         winidentity.writeShortcut = lambda *a, **kw: None
         winidentity.setProcessIdentity()
+        ui_identity.install_relaunch_icon(winidentity)
     except Exception:
         traceback.print_exc()
 
@@ -63,6 +75,17 @@ def _customize_main_window(window):
             email_btn = b
         elif icon_path == ":/icons/donate.png":
             donate_btn = b
+        elif icon_path in _HIDDEN_MAIN_ICONS:
+            # Keep the original objects, signals and window shortcuts alive.
+            buttons.remove(b)
+            b.hide()
+            if b is getattr(window, "memoirsButton", None):
+                # This wrapper, not the button, occupies the toolbar layout slot.
+                indicator = getattr(window, "memoir_capture_indicator", None)
+                if indicator is not None:
+                    indicator.hide()
+            if b is getattr(window, "windowsButton", None) and b.menu() is not None:
+                b.menu().menuAction().setVisible(False)
 
     show_text = bool(settings_mod.Settings.getValue("show_main_toolbar_text"))
     add_books_btn = customs.customToolButton(
@@ -107,6 +130,26 @@ def _customize_main_window(window):
             victim.hide()
             victim.setVisible(False)
     buttons.insert(min(insert_pos, len(buttons)), add_books_btn)
+
+
+def _install_sidebar_visibility():
+    # Wrap the existing reader setup after it has populated the semantic search row.
+    sidebar = getattr(sys.modules.get("sidebar"), "SideBar", None)
+    if sidebar is None or getattr(sidebar, "_shamela_ext_visibility_patched", False):
+        return
+    original_init = sidebar.__init__
+
+    def init_sidebar(self, *args, **kwargs):
+        original_init(self, *args, **kwargs)
+        group = getattr(self, "group", None)
+        if group is not None:
+            for button in group.buttons():
+                if getattr(button, "_icon_path", None) == ":/icons/annotation.png":
+                    # PriorityRow excludes explicitly hidden buttons from its overflow menu.
+                    button.hide()
+
+    sidebar.__init__ = init_sidebar
+    sidebar._shamela_ext_visibility_patched = True
 
 
 def _install_update_checkmark_hooks(mw_mod):
@@ -171,6 +214,7 @@ def _install_update_checkmark_hooks(mw_mod):
         if win is not None and hasattr(win, "_showAhlulbaytDownloader"):
             return win._showAhlulbaytDownloader()
         dlg = downloader_ui.AhlulbaytDownloadDialog(win)
+        dlg.setWindowTitle(ui_identity.DOWNLOAD_TITLE)
         dlg.show()
         dlg.raise_()
         dlg.activateWindow()
@@ -242,6 +286,7 @@ def _install_mainwindow_hooks():
     ui_added_books_tab.install_added_books_tab()
     ui_book_context_menu.install_book_context_menu()
     ui_semantic_book_search.install_semantic_book_search()
+    _install_sidebar_visibility()
     _install_update_checkmark_hooks(mw_mod)
 
     MainWindow = mw_mod.MainWindow
@@ -263,6 +308,7 @@ def _install_mainwindow_hooks():
         dlg = getattr(self, "_ext_abl_download_dialog", None)
         if dlg is None:
             dlg = AhlulbaytDownloadDialog(self)
+            dlg.setWindowTitle(ui_identity.DOWNLOAD_TITLE)
             self._ext_abl_download_dialog = dlg
         else:
             if dlg.worker is None:
@@ -292,6 +338,10 @@ def _install_mainwindow_hooks():
     MainWindow.showAiSearch = _ignore_auto_ai_show
 
     def patched_mw_init(self, *args, **kwargs):
+        try:
+            ui_identity.apply_application()
+        except Exception:
+            traceback.print_exc()
         orig_mw_init(self, *args, **kwargs)
         try:
             self.setWindowTitle(APP_DISPLAY_NAME)
@@ -358,7 +408,12 @@ class _PostExecLoader(object):
         return None
 
     def exec_module(self, module):
-        self._orig.exec_module(module)
+        if hasattr(self._orig, "exec_module"):
+            self._orig.exec_module(module)
+        else:
+            # CPython 3.7's zipimporter still uses the PEP 302 loader API.
+            # Delegate to it so the bundled code keeps its original zip metadata.
+            module = self._orig.load_module(module.__name__)
         try:
             self._cb(module)
         except Exception:
@@ -370,7 +425,7 @@ class _ModuleImportWatcher(object):
 
     def __init__(self):
         self._in_find = False
-        self._targets = {"shamela", "mainwindow"}
+        self._targets = {"shamela", "mainwindow", "startupsplash"} - sys.modules.keys()
 
     def find_spec(self, fullname, path, target=None):
         if self._in_find or fullname not in self._targets:
@@ -394,6 +449,8 @@ class _ModuleImportWatcher(object):
             if spec is not None and spec.loader is not None:
                 if fullname == "shamela":
                     spec.loader = _PostExecLoader(spec.loader, _isolate_shamela_launcher_module)
+                elif fullname == "startupsplash":
+                    spec.loader = _PostExecLoader(spec.loader, ui_identity.install_splash)
                 elif fullname == "mainwindow":
                     spec.loader = _PostExecLoader(spec.loader, lambda _m: _install_mainwindow_hooks())
             return spec
@@ -407,6 +464,8 @@ def install():
         return
     _bootstrapped = True
     _isolate_process_identity_early()
+    if "startupsplash" in sys.modules:
+        ui_identity.install_splash(sys.modules["startupsplash"])
     if "shamela" in sys.modules:
         _isolate_shamela_launcher_module(sys.modules["shamela"])
     if "mainwindow" in sys.modules:

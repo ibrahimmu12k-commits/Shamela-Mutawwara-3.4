@@ -1,11 +1,11 @@
 @echo off
 chcp 65001 >nul
 setlocal DisableDelayedExpansion
-title المكتبة الشاملة المطورة 3.4
+title المكتبة الشيعية الشاملة 3.5
 cd /d "%~dp0"
 
 echo ============================================================
-echo   المكتبة الشاملة المطورة 3.4 - التجهيز والتشغيل التلقائي
+echo   المكتبة الشيعية الشاملة 3.5 - التجهيز والتشغيل التلقائي
 echo ============================================================
 echo.
 
@@ -33,18 +33,19 @@ for %%D in ("%~dp0." "%DL_DIR%") do (
     )
 )
 
-REM 2. Create Desktop shortcut for v3.4
-echo [*] جاري إنشاء اختصار المكتبة الشاملة المطورة 3.4 على سطح المكتب...
+REM 2. Create Desktop shortcut for v3.5
+echo [*] جاري إنشاء اختصار المكتبة الشيعية الشاملة 3.5 على سطح المكتب...
+set "SHAMELA_SHORTCUT_HOME=%~dp0"
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "$ws = New-Object -ComObject WScript.Shell; " ^
   "$desk = [Environment]::GetFolderPath('Desktop'); " ^
-  "$sc = $ws.CreateShortcut((Join-Path $desk 'المكتبة الشاملة المطورة 3.4.lnk')); " ^
-  "$sc.TargetPath = '%~dp0shamela.exe'; " ^
-  "$sc.WorkingDirectory = '%~dp0'; " ^
-  "$sc.IconLocation = '%~dp0shamela.exe,0'; " ^
-  "$sc.Description = 'المكتبة الشاملة المطورة 3.4 — منظومة MCP المطورة للربط المباشر مع ChatGPT + قراءة التراث + البحث بالمعنى'; " ^
+  "$sc = $ws.CreateShortcut((Join-Path $desk 'المكتبة الشيعية الشاملة 3.5.lnk')); " ^
+  "$sc.TargetPath = Join-Path $env:SHAMELA_SHORTCUT_HOME 'shamela.exe'; " ^
+  "$sc.WorkingDirectory = $env:SHAMELA_SHORTCUT_HOME; " ^
+  "$sc.IconLocation = (Join-Path $env:SHAMELA_SHORTCUT_HOME 'app\win\64\112\lib\shamela_ext\branding\quill.ico') + ',0'; " ^
+  "$sc.Description = 'المكتبة الشيعية الشاملة 3.5 — منظومة MCP المطورة للربط المباشر مع ChatGPT + قراءة التراث + البحث بالمعنى'; " ^
   "$sc.Save()"
 
-echo [*] جاري تشغيل المكتبة الشاملة المطورة 3.4...
+echo [*] جاري تشغيل المكتبة الشيعية الشاملة 3.5...
 start "" "%~dp0shamela.exe"
 exit /b 0
