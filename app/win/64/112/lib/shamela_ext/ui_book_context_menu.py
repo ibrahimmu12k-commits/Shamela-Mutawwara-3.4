@@ -67,6 +67,11 @@ def _attach_context_menu(books_widget):
 
             menu = QMenu(view)
             menu.setLayoutDirection(Qt.RightToLeft)
+            try:
+                from shamela_ext import ui_design_tokens
+                ui_design_tokens.style_context_menu(menu, danger=False)
+            except Exception:
+                pass
             if len(inst_items) == 1:
                 lbl = "حذف الكتاب من القرص (إخلاء المساحة مع إمكانية إعادة التنزيل)"
             else:
@@ -103,6 +108,11 @@ def _attach_context_menu(books_widget):
             btn_yes = box.addButton("حذف من القرص", QMessageBox.DestructiveRole)
             btn_no = box.addButton("إلغاء", QMessageBox.RejectRole)
             box.setDefaultButton(btn_no)
+            try:
+                from shamela_ext import ui_design_tokens
+                ui_design_tokens.style_confirm_messagebox(box, destructive_btn=btn_yes, cancel_btn=btn_no)
+            except Exception:
+                pass
             box.exec_()
             if box.clickedButton() != btn_yes:
                 return

@@ -165,6 +165,11 @@ def _make_show_added_books_class():
 
             menu = QMenu(view)
             menu.setLayoutDirection(Qt.RightToLeft)
+            try:
+                from shamela_ext import ui_design_tokens
+                ui_design_tokens.style_context_menu(menu, danger=True)
+            except Exception:
+                pass
             if len(selected_ids) == 1:
                 label = "حذف الكتاب المضاف"
             else:
@@ -200,6 +205,11 @@ def _make_show_added_books_class():
             btn_yes = box.addButton("حذف نهائي", QMessageBox.DestructiveRole)
             btn_no = box.addButton("إلغاء", QMessageBox.RejectRole)
             box.setDefaultButton(btn_no)
+            try:
+                from shamela_ext import ui_design_tokens
+                ui_design_tokens.style_confirm_messagebox(box, destructive_btn=btn_yes, cancel_btn=btn_no)
+            except Exception:
+                pass
             box.exec_()
             if box.clickedButton() != btn_yes:
                 return

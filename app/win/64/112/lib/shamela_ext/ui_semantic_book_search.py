@@ -52,49 +52,136 @@ def _digits(value):
 class _ResultDelegate(W.QStyledItemDelegate):
     """Paint on demand so long books do not allocate a QWidget per result."""
 
+    def _content_width(self, option):
+        # Unify measurement (sizeHint) and drawing (paint) width; reserve room for 3px tongue + padding
+        parent_w = self.parent().viewport().width() if self.parent() is not None else 240
+        rect_w = option.rect.width() if option.rect.width() > 20 else parent_w
+        return max(60, min(parent_w, rect_w) - 18)
+
     def _document(self, option, index):
         data = index.data(C.Qt.UserRole)
         palette = option.palette
+        try:
+            from shamela_ext import ui_design_tokens
+            design_on = ui_design_tokens.is_design_layer_enabled()
+        except Exception:
+            design_on = False
+            ui_design_tokens = None
+
         try:
             from settings import Settings
             dark = Settings.effectiveThemeValue() == Settings.THEME_DARK
         except (ImportError, AttributeError):
             dark = palette.color(G.QPalette.Base).lightness() < 128
-        text = palette.color(G.QPalette.Text).name()
-        badge, accent, mark = (("#223f48", "#9ee6dc", "#604b16") if dark else
-                               ("#e1f2ef", "#125b55", "#ffe79c"))
+
+        if design_on and ui_design_tokens is not None:
+            tok = ui_design_tokens.get_tokens(dark=dark, palette=palette)
+            text = tok["ink"]
+            mark_bg = tok["match"]
+            mark_fg = tok["ink"]
+            badge_bg = tok["selection"]
+            badge_fg = tok["ink"]
+            accent = tok["accent"]
+            secondary = tok["secondary"]
+            doc_margin = 7
+        else:
+            text = palette.color(G.QPalette.Text).name()
+            badge_bg, accent, mark_bg = (
+                ("#223f48", "#9ee6dc", "#604b16") if dark else ("#e1f2ef", "#125b55", "#ffe79c")
+            )
+            badge_fg = accent
+            mark_fg = "#fff6cd" if dark else "#352700"
+            secondary = accent
+            doc_margin = 6
+
         doc = G.QTextDocument()
         doc.setDefaultFont(self.parent().font())
-        doc.setDocumentMargin(6)
-        doc.setTextWidth(max(60, self.parent().viewport().width() - 12))
+        doc.setDocumentMargin(doc_margin)
+        doc.setTextWidth(self._content_width(option))
         doc.setDefaultStyleSheet(
-            "body {color:%s} b {background-color:%s;color:%s} "
-            ".badge {background-color:%s;color:%s} .label {color:%s}" %
-            (text, mark, "#fff6cd" if dark else "#352700", badge, accent, accent))
+            "body {color:%s; line-height:135%%} b {background-color:%s; color:%s; padding:0 2px} "
+            ".badge {background-color:%s; color:%s; font-weight:600} "
+            ".label {color:%s} .meta {color:%s}" % (
+                text, mark_bg, mark_fg, badge_bg, badge_fg, accent, secondary
+            )
+        )
         doc.setHtml(
             '<body dir="rtl"><div dir="rtl"><span class="label">%s</span> '
-            '<span class="badge"> ج %s · ص %s </span> %s</div>'
-            '<div dir="rtl">%s</div><div dir="rtl" class="label">%s شاهد · صلة %s٪</div></body>'
+            '<span class="badge">&nbsp;ج %s · ص %s&nbsp;</span> %s</div>'
+            '<div dir="rtl">%s</div><div dir="rtl" class="meta">%s شاهد · صلة %s٪</div></body>'
             % (
                 _digits(data["rank"]), html.escape(_digits(data["part"] or 1)),
                 html.escape(_digits(data["printed_page"])), html.escape(data["chapter"]),
-                data["snippet_html"], _digits(data["evidence"]), _digits(data["relevance_pct"])))
+                data["snippet_html"], _digits(data["evidence"]), _digits(data["relevance_pct"])
+            )
+        )
         return doc
 
     def sizeHint(self, option, index):
-        size = self._document(option, index).size().toSize()
-        return size + C.QSize(4, 6)
+        doc = self._document(option, index)
+        fm = G.QFontMetrics(self.parent().font())
+        # Preserve vertical room for Arabic diacritics (e.g. كِتَابٌ مُحَقَّقٌ)
+        extra_h = max(8, fm.leading() + 8)
+        size = doc.size().toSize()
+        return C.QSize(size.width() + 10, size.height() + extra_h)
 
     def paint(self, painter, option, index):
         painter.save()
         try:
-            rect = option.rect.adjusted(1, 1, -1, -1)
+            try:
+                from shamela_ext import ui_design_tokens
+                design_on = ui_design_tokens.is_design_layer_enabled()
+            except Exception:
+                design_on = False
+                ui_design_tokens = None
+
+            if not design_on or ui_design_tokens is None:
+                rect = option.rect.adjusted(1, 1, -1, -1)
+                painter.setClipRect(rect)
+                painter.fillRect(rect, option.palette.brush(G.QPalette.Base))
+                role = G.QPalette.Highlight if option.state & W.QStyle.State_Selected else G.QPalette.Midlight
+                painter.setPen(option.palette.color(role))
+                painter.drawRoundedRect(rect, 5, 5)
+                painter.translate(rect.topLeft())
+                self._document(option, index).drawContents(painter)
+                return
+
+            try:
+                from settings import Settings
+                dark = Settings.effectiveThemeValue() == Settings.THEME_DARK
+            except (ImportError, AttributeError):
+                dark = option.palette.color(G.QPalette.Base).lightness() < 128
+
+            tok = ui_design_tokens.get_tokens(dark=dark, palette=option.palette)
+            is_selected = bool(option.state & W.QStyle.State_Selected)
+            is_hover = bool(option.state & W.QStyle.State_MouseOver)
+            is_focus = bool(option.state & W.QStyle.State_HasFocus)
+
+            rect = option.rect.adjusted(2, 2, -2, -2)
+            painter.setRenderHint(G.QPainter.Antialiasing, True)
             painter.setClipRect(rect)
-            painter.fillRect(rect, option.palette.brush(G.QPalette.Base))
-            role = G.QPalette.Highlight if option.state & W.QStyle.State_Selected else G.QPalette.Midlight
-            painter.setPen(option.palette.color(role))
-            painter.drawRoundedRect(rect, 5, 5)
-            painter.translate(rect.topLeft())
+
+            bg_hex = tok["selection"] if is_selected else (tok["hover"] if is_hover else tok["paper"])
+            border_hex = tok["accent"] if is_selected else tok["border"]
+            painter.setBrush(G.QColor(bg_hex))
+            painter.setPen(G.QPen(G.QColor(border_hex), 1))
+            painter.drawRoundedRect(rect, 6, 6)
+
+            # RTL right-hand selection tongue (3px wide, accent color when selected, copper trace on hover)
+            if is_selected or is_hover:
+                tongue_color = G.QColor(tok["accent"] if is_selected else tok["copper"])
+                tongue_rect = C.QRect(rect.right() - 3, rect.top() + 3, 3, max(4, rect.height() - 6))
+                painter.fillRect(tongue_rect, tongue_color)
+
+            # Independent 2px focus ring inset by 2px inside available space
+            if is_focus:
+                focus_rect = rect.adjusted(2, 2, -2, -2)
+                painter.setBrush(C.Qt.NoBrush)
+                painter.setPen(G.QPen(G.QColor(tok["accent"]), 2))
+                painter.drawRoundedRect(focus_rect, 4, 4)
+
+            # Translate leaving room for the 3px RTL tongue
+            painter.translate(rect.topLeft() + C.QPoint(2, 2))
             self._document(option, index).drawContents(painter)
         finally:
             painter.restore()

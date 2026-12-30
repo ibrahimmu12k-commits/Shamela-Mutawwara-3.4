@@ -131,6 +131,13 @@ def _customize_main_window(window):
             victim.setVisible(False)
     buttons.insert(min(insert_pos, len(buttons)), add_books_btn)
 
+    # Stage 2 static sample: locally style the Add Books button after customization completes.
+    try:
+        from shamela_ext import ui_design_tokens
+        ui_design_tokens.style_toolbar_button(add_books_btn, is_add_books=True)
+    except Exception:
+        traceback.print_exc()
+
 
 def _install_sidebar_visibility():
     # Wrap the existing reader setup after it has populated the semantic search row.
