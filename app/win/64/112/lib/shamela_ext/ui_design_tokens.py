@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Haamish Al-Muhaqqiq (هامش المحقّق) — Scoped Design Tokens & Local Styling Layer.
+"""Folio — Scoped Design Tokens & Local Styling Layer.
 
 Strict contract:
   - Never import QtWidgets during native early startup (safe to import lazily).
   - Never set global QApplication stylesheet or override objectName / class names.
   - Respect active application theme (Settings.effectiveThemeValue), Windows High Contrast,
     and the instant kill-switch env var SHAMELA_EXT_DISABLE_DESIGN=1 (for rollback / T16).
-  - Exact color palette verified against WCAG >= 4.5:1 (CONTRAST.md).
+  - Keep native reading and selection preferences local to the reader.
 """
 from __future__ import print_function
 
@@ -14,59 +14,57 @@ import ctypes
 import os
 import sys
 
-# Exact palette values from Shamela-35-Plan.md & CONTRAST.md
+# Ivory reading surfaces and warm black panels.
 PALETTE_LIGHT = {
-    "app_bg": "#F1EFE9",
-    "paper": "#FFFCF5",
-    "ink": "#192D29",
-    "secondary": "#50635E",
-    "accent": "#006659",
+    "app_bg": "#F2EEE6",
+    "paper": "#FFFBF1",
+    "ink": "#211D19",
+    "secondary": "#655A4D",
+    "accent": "#70502E",
     "on_accent": "#FFFFFF",
-    "selection": "#D9EEE7",
+    "selection": "#EADCC6",
     "match": "#FFE5A3",
-    "copper": "#A57B40",
+    "copper": "#896237",
     "danger": "#962E32",
-    # Subtle local surface derivations (maintain >= 4.5:1 text contrast & >= 3:1 controls)
     "border": "#D4CFC3",
     "border_strong": "#B3AC9D",
-    "hover": "#E6ECE8",
-    "pressed": "#CFE6DE",
-    "accent_hover": "#00554A",
-    "accent_pressed": "#00463D",
+    "hover": "#EDE5D9",
+    "pressed": "#E4D6C1",
+    "accent_hover": "#5B3F22",
+    "accent_pressed": "#493019",
     "danger_bg": "#FCF2F2",
     "danger_hover": "#F5E1E1",
     "danger_border": "#C98B8D",
     "warn_bg": "#FAF4E4",
-    "warn_border": "#A57B40",
+    "warn_border": "#896237",
     "disabled_ink": "#7A8783",
     "disabled_bg": "#E9E6DE",
 }
 
 PALETTE_DARK = {
-    "app_bg": "#131D1C",
-    "paper": "#1B2826",
-    "ink": "#F1EEE4",
-    "secondary": "#B5C6C0",
-    "accent": "#76D8BF",
-    "on_accent": "#102B24",
-    "selection": "#254A41",
+    "app_bg": "#100F0E",
+    "paper": "#1B1917",
+    "ink": "#FFFFFF",
+    "secondary": "#D0C9BF",
+    "accent": "#CEB690",
+    "on_accent": "#16130F",
+    "selection": "#554936",
     "match": "#624919",
-    "copper": "#CEAA70",
+    "copper": "#B8A58A",
     "danger": "#FFA69D",
-    # Subtle local surface derivations (maintain >= 4.5:1 text contrast & >= 3:1 controls)
-    "border": "#2C403C",
-    "border_strong": "#405A55",
-    "hover": "#223632",
-    "pressed": "#2C4B44",
-    "accent_hover": "#8CE1CB",
-    "accent_pressed": "#62C7AD",
+    "border": "#3A3733",
+    "border_strong": "#736858",
+    "hover": "#302B25",
+    "pressed": "#463A30",
+    "accent_hover": "#E9CC9D",
+    "accent_pressed": "#B8A58A",
     "danger_bg": "#351F21",
     "danger_hover": "#46282B",
     "danger_border": "#A85E5A",
     "warn_bg": "#2E271A",
-    "warn_border": "#CEAA70",
-    "disabled_ink": "#748983",
-    "disabled_bg": "#172220",
+    "warn_border": "#B8A58A",
+    "disabled_ink": "#A19990",
+    "disabled_bg": "#211F1D",
 }
 
 _HCF_HIGHCONTRASTON = 0x00000001
@@ -199,7 +197,27 @@ def style_toolbar_button(btn, is_add_books=False):
             return
         t = get_tokens(palette=w.palette())
         role = "add_books" if is_add_books else "toolbar_cmd"
-        # Copper subtle underline cue for Add Books; clean teal hover/focus for all toolbar commands.
+        if w.property("folioNavigation"):
+            qss = """
+                QToolButton { background:transparent; color:#F6F4F1; border:1px solid transparent;
+                              padding:5px 4px; border-radius:9px; font-size:14px; }
+                QToolButton:hover { color:#E3C7A2; background:#191816; }
+                QToolButton:focus { border-color:#B8A58A; }
+                QToolButton:pressed { background:#40352A; }
+                QToolButton:disabled { color:#827F7A; }
+            """
+            if is_add_books:
+                qss += """
+                    QToolButton { background:#FFFFFF; color:#000000; padding:6px 15px;
+                                  border-radius:17px; font-weight:bold; }
+                    QToolButton:hover { color:black; background:#F5EBDD; }
+                    QToolButton:pressed { background:#D9C8B0; }
+                """
+                from . import ui_motion
+                if ui_motion.animations_enabled():
+                    qss += "QToolButton:hover {padding-top:5px; padding-bottom:7px;}"
+            _apply_scoped_qss(w, "shamelaRole", role, qss)
+            return
         rest_border_bottom = ("2px solid %s" % t["copper"]) if is_add_books else "2px solid transparent"
         qss = (
             'QToolButton[shamelaRole="%(role)s"] {'
@@ -657,3 +675,48 @@ def style_status_banner(label, kind="info"):
 
     _apply(label)
     _install_theme_refresh(label, _apply)
+
+
+def style_reader_tabs(bar):
+    """Leave the native text renderer, selection and custom tab geometry untouched."""
+    def apply(w):
+        if is_design_layer_enabled():
+            t = get_tokens(palette=w.palette())
+            w.setStyleSheet("""
+                QTabBar::tab {background:%(app_bg)s; color:%(secondary)s;
+                              border-bottom:2px solid transparent;}
+                QTabBar::tab:selected {background:%(paper)s; color:%(ink)s;
+                                       border-bottom:2px solid %(copper)s;}
+                QTabBar::tab:hover {background:%(hover)s; color:%(ink)s;}
+            """ % t)
+
+    apply(bar)
+    _install_theme_refresh(bar, apply)
+
+
+def style_reader_page(reader):
+    """Tint the native paper only, respecting custom backgrounds and text formats."""
+    from qtpy.QtGui import QPalette, QColor
+    from qtpy.QtWidgets import QApplication
+    page = getattr(reader, "textBrowser", None)
+    if page is None or getattr(page, "_folio_paper", False):
+        return
+
+    def apply(w):
+        if not is_design_layer_enabled():
+            return
+        palette = w.palette()
+        base = palette.color(QPalette.Base)
+        default = QApplication.palette().color(QPalette.Base)
+        previous = getattr(w, "_folio_paper", None)
+        if base != default and base != previous:
+            return
+        paper = QColor(get_tokens(palette=palette)["paper"])
+        if abs(paper.lightness() - palette.color(QPalette.Text).lightness()) < 110:
+            return
+        w._folio_paper = paper
+        palette.setColor(QPalette.Base, paper)
+        w.setPalette(palette)
+
+    apply(page)
+    _install_theme_refresh(page, apply)

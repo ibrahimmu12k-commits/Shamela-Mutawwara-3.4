@@ -655,6 +655,7 @@ def refresh_checkmark_toolbar_badge():
         chain.button_state = "ready"
         chain.update_description = tip
         chain.update_tip = tip
+        chain.folio_installed = inst
         chain.badge = None
         if hasattr(chain, "_changed"):
             chain._changed()

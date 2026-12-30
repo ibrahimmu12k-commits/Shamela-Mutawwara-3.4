@@ -209,6 +209,7 @@ def _install_update_checkmark_hooks(mw_mod):
         chain.button_state = "ready"
         chain.update_description = tip
         chain.update_tip = tip
+        chain.folio_installed = inst
         chain.badge = None
         if hasattr(chain, "_changed"):
             chain._changed()
@@ -363,6 +364,13 @@ def _install_mainwindow_hooks():
         try:
             _customize_main_window(self)
             refresh_checkmark_toolbar_badge()
+        except Exception:
+            traceback.print_exc()
+        try:
+            from shamela_ext import ui_design_tokens
+            if ui_design_tokens.is_design_layer_enabled():
+                from shamela_ext import ui_folio_home
+                ui_folio_home.install(self, shamela_sync.get_shamela_home())
         except Exception:
             traceback.print_exc()
         if not getattr(MainWindow, "_reconciled_once", False):

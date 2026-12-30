@@ -423,3 +423,46 @@ def trigger_arrival_trace(widget):
         ov.hide()
         return
     ov.animate_scalar("arrival", 0.0, DUR_ARRIVAL_TRACE, C.QEasingCurve.OutQuad, "accent", start_from=1.0)
+
+
+def fade_navigation(widget):
+    """Short entrance on the toolbar or filter strip, without moving their hit targets."""
+    from qtpy import QtCore as C, QtWidgets as W
+    effect = W.QGraphicsOpacityEffect(widget)
+    widget.setGraphicsEffect(effect)
+    animation = C.QPropertyAnimation(effect, b"opacity", effect)
+    animation.setStartValue(.12)
+    animation.setEndValue(1.)
+    animation.setDuration(900)
+    animation.setEasingCurve(C.QEasingCurve.OutCubic)
+    animation.finished.connect(lambda: effect.setEnabled(False))
+    animation.start()
+
+
+def reveal_reader(area):
+    """Short, input-transparent transition without animating or snapshotting text."""
+    if not animations_enabled():
+        return
+    from qtpy import QtCore as C, QtWidgets as W
+
+    class Curtain(W.QWidget):
+        def __init__(self):
+            super().__init__(area)
+            self.setGeometry(area.rect())
+            self.setAttribute(C.Qt.WA_TransparentForMouseEvents)
+            self.setFocusPolicy(C.Qt.NoFocus)
+            self.setAttribute(C.Qt.WA_StyledBackground)
+            self.setStyleSheet("background-color:black")
+            self.effect = W.QGraphicsOpacityEffect(self)
+            self.setGraphicsEffect(self.effect)
+            self.fade = C.QPropertyAnimation(self.effect, b"opacity", self)
+            self.fade.setDuration(185)
+            self.fade.setStartValue(.74)
+            self.fade.setEndValue(0.)
+            self.fade.setEasingCurve(C.QEasingCurve.OutCubic)
+            self.fade.finished.connect(self.deleteLater)
+            self.show()
+            self.raise_()
+            self.fade.start()
+
+    Curtain()
