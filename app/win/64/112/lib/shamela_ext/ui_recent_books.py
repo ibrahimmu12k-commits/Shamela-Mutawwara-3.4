@@ -1,10 +1,10 @@
 """Read-only Folio catalogue snapshot. No native DB connection crosses threads."""
-import os
 import re
 import sqlite3
 import unicodedata
 from collections import namedtuple
-from contextlib import closing
+from contextlib import closing, nullcontext
+from itertools import chain, islice
 from pathlib import Path
 
 Book = namedtuple("Book", "id title author category part page page_id pdfs")
@@ -55,8 +55,11 @@ def _personal(path, ids):
 
 
 def _page(root, bid, page_id, part, page):
-    if page_id and int(page_id) > 0:
-        return int(page_id)
+    try:
+        if int(page_id or 0) > 0:
+            return int(page_id)
+    except (TypeError, ValueError):
+        pass
     if page is not None:
         try:
             with read_only(root / "book" / ("%03d" % (bid % 1000)) / ("%d.db" % bid)) as db:
@@ -69,13 +72,13 @@ def _page(root, bid, page_id, part, page):
     return 1
 
 
-def read_recent(home, limit=32):
+def read_recent(home, limit=32, live=()):
     root = Path(home) / "database"
     history = root / "user" / "data.db"
     books = []
     with read_only(root / "master.db") as db:
         categories = dict(db.execute("SELECT category_id,category_name FROM category"))
-        if not history.is_file():
+        if not history.is_file() and not live:
             return books, categories
         columns = _columns(db, "book")
         # showBook itself rejects entries that have since been evicted.
@@ -83,12 +86,16 @@ def read_recent(home, limit=32):
         authors = "authors" if "authors" in columns else "NULL"
         select = ("SELECT book_name, book_category, main_author, %s, %s "
                   "FROM book WHERE book_id=?") % (authors, installed)
-        with read_only(history) as user:
-            rows = user.execute("SELECT book_id, page_id, part, page FROM last_viewed "
-                                "ORDER BY COALESCE(modified, 0) DESC, COALESCE(time, 0) DESC")
+        with (read_only(history) if history.is_file() else nullcontext()) as user:
+            rows = ()
+            if user is not None:
+                rows = user.execute("SELECT book_id, page_id, part, page FROM last_viewed "
+                                    "ORDER BY COALESCE(modified, 0) DESC, COALESCE(time, 0) DESC")
+            # The native DisplayBook commits last_viewed only in closeTab.
+            rows = chain(live, rows)
             seen = set()
             while len(books) < min(limit, 32):
-                batch = rows.fetchmany(64)
+                batch = list(islice(rows, 64))
                 if not batch:
                     break
                 custom = _personal(root / "user" / "custom_books_ext.db",
@@ -112,7 +119,7 @@ def read_recent(home, limit=32):
                     if not title:
                         continue
                     if not author:
-                        for key in [aid] + re.findall(r"\d+", other or ""):
+                        for key in [aid] + re.findall(r"\d+", str(other or "")):
                             match = db.execute("SELECT author_name FROM author WHERE author_id=?",
                                                (key,)).fetchone()
                             if match and match[0]:

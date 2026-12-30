@@ -5,6 +5,7 @@ import os
 import re
 import sqlite3
 import ssl
+import sys
 import tempfile
 import threading
 import time
@@ -88,9 +89,38 @@ def decode(data, remote=False):
               if sample.pixelColor(x, y).alpha() > 100]
     if len(values) < 450 or max(values) - min(values) < 22:
         return None
+    # A scanned blank board can have a high-contrast spine or scanner border.
+    # Check the inner field independently, ignoring isolated dust and glare.
+    center = sorted(sample.pixelColor(x, y).lightness()
+                    for y in range(4, 26) for x in range(3, 17))
+    if center[-6] - center[5] < 18:
+        return None
     if image.width() > 1200 or image.height() > 1800:
         image = image.scaled(1200, 1800, C.Qt.KeepAspectRatio, C.Qt.SmoothTransformation)
     return image.convertToFormat(G.QImage.Format_RGB32)
+
+
+def _native_paths(root, bid):
+    # Native ABL multi-volume installs use author/title folders, including aliases.
+    # Reuse the two native path helpers against a thread-local, read-only cursor.
+    core = getattr(sys.modules.get("dbmanager"), "_CoreDb", None)
+    if core is None or not hasattr(core, "pdfFiles") or not hasattr(core, "authorFolder"):
+        return ()
+
+    class Catalogue:
+        authorFolder = core.authorFolder
+        pdfFiles = core.pdfFiles
+
+    try:
+        with read_only(root / "master.db") as db:
+            db.row_factory = sqlite3.Row
+            catalog = Catalogue()
+            catalog.db = db
+            catalog.cur = db.cursor()
+            return tuple(Path(entry["file"]) for entry in catalog.pdfFiles(bid)
+                         if entry.get("file") and entry["file"].lower().endswith(".pdf"))
+    except (OSError, ValueError, TypeError, sqlite3.Error, AttributeError, KeyError, IndexError):
+        return ()
 
 
 def _pdf_paths(root, book):
@@ -98,6 +128,7 @@ def _pdf_paths(root, book):
         path = Path(name.replace("\\", os.sep))
         if path.suffix.lower() == ".pdf":
             yield path if path.is_absolute() else root.parent / path
+    yield from _native_paths(root, book.id)
     key = str(book.id)
     bucket = "%03d" % (book.id % 1000)
     for base in (root / "book", root.parent / "pdf", root / "pdf"):
@@ -185,9 +216,13 @@ def _candidates(provider, title, author, request):
             q += ' AND creator:"%s"' % author
         data = search("https://archive.org/advancedsearch.php",
                       {"q": q, "fl[]": "identifier,title", "rows": 6, "output": "json"})
-        for row in data.get("response", {}).get("docs", []):
-            if _matches(title, row.get("title")):
-                yield "https://archive.org/services/img/" + quote(row["identifier"], safe="")
+        ids = [quote(row["identifier"], safe="") for row in data.get("response", {}).get("docs", [])
+               if _matches(title, row.get("title"))]
+        # services/img is frequently only a 180px thumbnail.
+        for ident in ids[:4]:
+            yield "https://archive.org/download/%s/page/cover_w900.jpg" % ident
+        for ident in ids[:2]:
+            yield "https://archive.org/services/img/" + ident
     else:
         data = search("https://commons.wikimedia.org/w/api.php", {
             "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
@@ -250,7 +285,7 @@ class Covers:
                     return None
                 try:
                     for index, url in enumerate(_candidates(provider, title, author, self.request)):
-                        if stop.is_set() or index >= 2:
+                        if stop.is_set() or index >= (6 if provider == "archive" else 2):
                             break
                         try:
                             _check_url(url)
