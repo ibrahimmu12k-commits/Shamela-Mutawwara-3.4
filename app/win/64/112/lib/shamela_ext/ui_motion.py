@@ -258,6 +258,9 @@ def attach_button_motion(btn):
                 if ov is not None:
                     ov.stop_immediately()
                     ov.hide()
+                    ov.setParent(None)
+                    ov.deleteLater()
+                    obj._shamela_motion_overlay = None
             elif et == C.QEvent.Resize:
                 ov = getattr(obj, "_shamela_motion_overlay", None)
                 if ov is not None:
@@ -290,6 +293,9 @@ def attach_menu_margin_motion(menu, danger=False):
                 if ov is not None:
                     ov.stop_immediately()
                     ov.hide()
+                    ov.setParent(None)
+                    ov.deleteLater()
+                    obj._shamela_motion_overlay = None
             elif et == C.QEvent.Resize:
                 ov = getattr(obj, "_shamela_motion_overlay", None)
                 if ov is not None:
@@ -320,6 +326,9 @@ def attach_panel_edge_motion(panel):
                 if ov is not None:
                     ov.stop_immediately()
                     ov.hide()
+                    ov.setParent(None)
+                    ov.deleteLater()
+                    obj._shamela_motion_overlay = None
             elif et == C.QEvent.Resize:
                 ov = getattr(obj, "_shamela_motion_overlay", None)
                 if ov is not None:
