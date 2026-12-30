@@ -447,6 +447,16 @@ class Layer3ReviewDialog(customs.CustomDialog):
         btns.addWidget(self.btn_close)
         layout.addLayout(btns)
 
+        try:
+            from shamela_ext import ui_design_tokens
+            ui_design_tokens.style_dialog_surface(self, role="correction_review")
+            ui_design_tokens.style_push_button(self.btn_approve, variant="primary")
+            ui_design_tokens.style_push_button(self.btn_undo_one, variant="secondary")
+            ui_design_tokens.style_push_button(self.btn_undo_all, variant="danger")
+            ui_design_tokens.style_push_button(self.btn_close, variant="secondary")
+        except Exception:
+            traceback.print_exc()
+
     def _status_ar(self, st):
         return {
             "approved": "معتمد",
@@ -629,6 +639,25 @@ class AddBooksDialog(customs.CustomDialog):
         self.lbl_hw_banner.setWordWrap(True)
         hw_lay.addWidget(self.lbl_hw_banner, 1)
         root.addWidget(hw_frame)
+
+        try:
+            from shamela_ext import ui_design_tokens
+            ui_design_tokens.style_dialog_surface(self, role="add_books_dialog")
+            ui_design_tokens.style_status_banner(self.lbl_hw_banner, kind="info")
+            for b in (self.btn_imp_start, self.btn_batch_start, self.btn_conv_start):
+                ui_design_tokens.style_push_button(b, variant="primary")
+            for b in (
+                self.btn_imp_pdf, self.btn_imp_txt, self.btn_imp_pause, self.btn_imp_review, self.btn_imp_open,
+                self.btn_batch_pick_dir, self.btn_batch_rescan, self.btn_batch_select_all, self.btn_batch_clear_sel,
+                self.btn_batch_pause, self.btn_batch_review_sel, self.btn_batch_open_sel,
+                self.btn_conv_pdf, self.btn_conv_txt, self.btn_conv_pause, self.btn_conv_review,
+            ):
+                ui_design_tokens.style_push_button(b, variant="secondary")
+            for b in (self.btn_imp_pdf, self.btn_imp_txt, self.btn_conv_pdf, self.btn_conv_txt):
+                b.setMinimumWidth(96)
+                b.setMaximumWidth(130)
+        except Exception:
+            traceback.print_exc()
 
     def _build_import_tab(self, page):
         lay = QVBoxLayout(page)

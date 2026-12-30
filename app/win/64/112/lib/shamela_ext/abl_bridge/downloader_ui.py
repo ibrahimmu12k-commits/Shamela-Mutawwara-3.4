@@ -201,6 +201,15 @@ class UnifiedWorksModel(C.QAbstractTableModel):
 
         elif role == C.Qt.ForegroundRole:
             if col == 7:
+                try:
+                    from shamela_ext import ui_design_tokens
+                    if ui_design_tokens.is_design_layer_enabled():
+                        tok = ui_design_tokens.get_tokens()
+                        if r["installed"]:
+                            return G.QBrush(G.QColor(tok["accent"]))
+                        return G.QBrush(G.QColor(tok["secondary"]))
+                except Exception:
+                    pass
                 if r["installed"]:
                     if r["pdf_installed"]:
                         return G.QBrush(G.QColor("#0f6b28"))
@@ -743,12 +752,22 @@ class AhlulbaytDownloadDialog(W.QDialog):
             "حذف ملفات جميع الكتب المنزّلة من القرص لتوفير المساحة\n"
             "(تبقى أسماء الكتب في الفهرس مع إمكانية إعادة تنزيلها في أي وقت، ولا تمس كتبك المضافة شخصياً)."
         )
-        self.btn_evict_all.setStyleSheet(
-            "QPushButton { color: #9b1c1c; border: 1px solid #d98a8a; border-radius: 4px; "
-            "padding: 4px 10px; background: #fff6f6; } "
-            "QPushButton:hover { background: #ffe4e4; } "
-            "QPushButton:disabled { color: #999; border-color: #ccc; background: #f5f5f5; }"
-        )
+        try:
+            from shamela_ext import ui_design_tokens
+            if not ui_design_tokens.is_design_layer_enabled():
+                self.btn_evict_all.setStyleSheet(
+                    "QPushButton { color: #9b1c1c; border: 1px solid #d98a8a; border-radius: 4px; "
+                    "padding: 4px 10px; background: #fff6f6; } "
+                    "QPushButton:hover { background: #ffe4e4; } "
+                    "QPushButton:disabled { color: #999; border-color: #ccc; background: #f5f5f5; }"
+                )
+        except Exception:
+            self.btn_evict_all.setStyleSheet(
+                "QPushButton { color: #9b1c1c; border: 1px solid #d98a8a; border-radius: 4px; "
+                "padding: 4px 10px; background: #fff6f6; } "
+                "QPushButton:hover { background: #ffe4e4; } "
+                "QPushButton:disabled { color: #999; border-color: #ccc; background: #f5f5f5; }"
+            )
 
         self.chk_with_pdf = W.QCheckBox("تحميل PDF مع الكتب")
         self.chk_with_pdf.setChecked(False)
@@ -770,11 +789,22 @@ class AhlulbaytDownloadDialog(W.QDialog):
         for b in (self.btn_dl_selected, self.btn_dl_all, self.btn_stop, self.btn_open_book):
             b.setMinimumHeight(32)
             btn_lay.addWidget(b)
-        self.btn_evict_all.setMinimumHeight(30)
-        btn_lay.addWidget(self.btn_evict_all)
-        btn_lay.addSpacing(6)
+        btn_lay.addSpacing(8)
         btn_lay.addWidget(self.chk_with_pdf)
+        btn_lay.addStretch(1)
+        self.btn_evict_all.setMinimumHeight(32)
+        btn_lay.addWidget(self.btn_evict_all)
         root_lay.addLayout(btn_lay)
+
+        try:
+            from shamela_ext import ui_design_tokens
+            ui_design_tokens.style_dialog_surface(self, role="downloader_dialog")
+            ui_design_tokens.style_push_button(self.btn_dl_selected, variant="primary")
+            for b in (self.btn_dl_all, self.btn_stop, self.btn_open_book):
+                ui_design_tokens.style_push_button(b, variant="secondary")
+            ui_design_tokens.style_push_button(self.btn_evict_all, variant="danger")
+        except Exception:
+            traceback.print_exc()
 
         # Progress bar & status
         self.progress_bar = W.QProgressBar()
@@ -918,6 +948,11 @@ class AhlulbaytDownloadDialog(W.QDialog):
 
         menu = W.QMenu(self.table)
         menu.setLayoutDirection(C.Qt.RightToLeft)
+        try:
+            from shamela_ext import ui_design_tokens
+            ui_design_tokens.style_context_menu(menu, danger=False)
+        except Exception:
+            pass
 
         act_open = None
         act_dl = None
@@ -991,6 +1026,11 @@ class AhlulbaytDownloadDialog(W.QDialog):
         btn_yes = box.addButton(btn_text, W.QMessageBox.DestructiveRole)
         btn_no = box.addButton("إلغاء", W.QMessageBox.RejectRole)
         box.setDefaultButton(btn_no)
+        try:
+            from shamela_ext import ui_design_tokens
+            ui_design_tokens.style_confirm_messagebox(box, destructive_btn=btn_yes, cancel_btn=btn_no)
+        except Exception:
+            pass
         box.exec_()
         if box.clickedButton() != btn_yes:
             return

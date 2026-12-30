@@ -79,7 +79,14 @@ class _CollapsibleSection(QWidget):
         self.toggle_btn = QPushButton("▸  " + title)
         self.toggle_btn.setCheckable(True)
         self.toggle_btn.setChecked(False)
-        self.toggle_btn.setStyleSheet("text-align: right; font-weight: bold; padding: 6px 10px;")
+        try:
+            from shamela_ext import ui_design_tokens
+            if ui_design_tokens.is_design_layer_enabled():
+                ui_design_tokens.style_push_button(self.toggle_btn, variant="collapsible")
+            else:
+                self.toggle_btn.setStyleSheet("text-align: right; font-weight: bold; padding: 6px 10px;")
+        except Exception:
+            self.toggle_btn.setStyleSheet("text-align: right; font-weight: bold; padding: 6px 10px;")
         self.toggle_btn.toggled.connect(self._on_toggled)
         lay.addWidget(self.toggle_btn)
 
@@ -238,7 +245,14 @@ class McpIntelligenceDialog(customs.CustomDialog):
         # Single Primary Button: «ربط المكتبة الآن»
         self.btn_connect = QPushButton("ربط المكتبة الآن")
         self.btn_connect.setMinimumHeight(38)
-        self.btn_connect.setStyleSheet("font-size: 11pt; font-weight: bold; padding: 6px 18px;")
+        try:
+            from shamela_ext import ui_design_tokens
+            if ui_design_tokens.is_design_layer_enabled():
+                ui_design_tokens.style_push_button(self.btn_connect, variant="primary")
+            else:
+                self.btn_connect.setStyleSheet("font-size: 11pt; font-weight: bold; padding: 6px 18px;")
+        except Exception:
+            self.btn_connect.setStyleSheet("font-size: 11pt; font-weight: bold; padding: 6px 18px;")
         hero_lay.addWidget(self.btn_connect)
         root.addWidget(hero)
 
@@ -256,9 +270,18 @@ class McpIntelligenceDialog(customs.CustomDialog):
         self.lbl_error_box = QLabel("")
         self.lbl_error_box.setWordWrap(True)
         self.lbl_error_box.setVisible(False)
-        self.lbl_error_box.setStyleSheet(
-            "background-color: #fff4e5; color: #663c00; border: 1px solid #e6b800; border-radius: 4px; padding: 8px;"
-        )
+        try:
+            from shamela_ext import ui_design_tokens
+            if ui_design_tokens.is_design_layer_enabled():
+                ui_design_tokens.style_status_banner(self.lbl_error_box, kind="warning")
+            else:
+                self.lbl_error_box.setStyleSheet(
+                    "background-color: #fff4e5; color: #663c00; border: 1px solid #e6b800; border-radius: 4px; padding: 8px;"
+                )
+        except Exception:
+            self.lbl_error_box.setStyleSheet(
+                "background-color: #fff4e5; color: #663c00; border: 1px solid #e6b800; border-radius: 4px; padding: 8px;"
+            )
         st_lay.addWidget(self.lbl_error_box)
 
         self.lbl_checklist = QLabel("")
@@ -416,6 +439,20 @@ class McpIntelligenceDialog(customs.CustomDialog):
         root.addStretch(1)
 
         self._render_status(self.ctrl.last_status)
+
+        try:
+            from shamela_ext import ui_design_tokens
+            ui_design_tokens.style_dialog_surface(self, role="mcp_dialog")
+            for b in (
+                self.btn_test_conn, self.btn_diagnose, self.btn_save_tunnel,
+                self.btn_save_policy, self.btn_start_http, self.btn_copy_bearer,
+                self.btn_rotate_bearer, self.btn_export_diag,
+            ):
+                ui_design_tokens.style_push_button(b, variant="secondary")
+            for b in (self.btn_disconnect, self.btn_remove_plugin, self.btn_forget_tunnel, self.btn_forget_all):
+                ui_design_tokens.style_push_button(b, variant="danger")
+        except Exception:
+            pass
 
     def _wire_signals(self):
         self.rb_desktop.toggled.connect(self._on_mode_radio_changed)
@@ -752,18 +789,50 @@ class McpIntelligenceDialog(customs.CustomDialog):
     def _render_diagnostics(self, diag):
         self.ed_diag_report.setPlainText(format_diagnostics_lines(diag))
 
+    def changeEvent(self, event):
+        super(McpIntelligenceDialog, self).changeEvent(event)
+        try:
+            from qtpy.QtCore import QEvent
+            if event.type() in (QEvent.ApplicationPaletteChange, QEvent.PaletteChange, QEvent.StyleChange):
+                if hasattr(self, "ctrl") and hasattr(self, "lbl_state_badge"):
+                    self._render_status(self.ctrl.last_status)
+        except Exception:
+            pass
+
     def _render_status(self, st):
         state = st.get("state") or "DISABLED"
         label_ar, tone, desc_ar = translate_state(state)
-        palette_map = {
-            "verified": "#125b55",
-            "ready": "#1b5e20",
-            "progress": "#0d47a1",
-            "warning": "#8a5300",
-            "error": "#b71c1c",
-            "neutral": "#424242",
-        }
-        color = palette_map.get(tone, "#424242")
+        try:
+            from shamela_ext import ui_design_tokens
+            if ui_design_tokens.is_design_layer_enabled():
+                tok = ui_design_tokens.get_tokens(palette=self.palette())
+                palette_map = {
+                    "verified": tok["accent"],
+                    "ready": tok["accent"],
+                    "progress": tok["accent"],
+                    "warning": tok["ink"],
+                    "error": tok["danger"],
+                    "neutral": tok["secondary"],
+                }
+            else:
+                palette_map = {
+                    "verified": "#125b55",
+                    "ready": "#1b5e20",
+                    "progress": "#0d47a1",
+                    "warning": "#8a5300",
+                    "error": "#b71c1c",
+                    "neutral": "#424242",
+                }
+        except Exception:
+            palette_map = {
+                "verified": "#125b55",
+                "ready": "#1b5e20",
+                "progress": "#0d47a1",
+                "warning": "#8a5300",
+                "error": "#b71c1c",
+                "neutral": "#424242",
+            }
+        color = palette_map.get(tone, palette_map["neutral"])
         self.lbl_state_badge.setText(
             "<span style='font-size:12pt; font-weight:bold; color:{};'>● {}</span>".format(color, label_ar)
         )

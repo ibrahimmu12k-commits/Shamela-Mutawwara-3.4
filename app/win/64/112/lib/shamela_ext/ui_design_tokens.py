@@ -577,7 +577,7 @@ def style_dialog_surface(dialog, role="dialog_surface"):
             '  border: none;'
             '  border-bottom: 2px solid %(copper)s;'
             '  border-left: 1px solid %(border)s;'
-            '  padding: 6px 8px;'
+            '  padding: 5px 4px;'
             '  font-weight: 600;'
             '}'
             'QWidget[shamelaSurface="%(role)s"] QProgressBar {'
@@ -602,6 +602,20 @@ def style_dialog_surface(dialog, role="dialog_surface"):
             '}'
         ) % dict(t, role=role)
         _apply_scoped_qss(w, "shamelaSurface", role, qss)
+        # Ensure high-contrast QLineEdit placeholder text in both light and dark themes
+        try:
+            from qtpy.QtGui import QColor, QPalette
+            from qtpy.QtWidgets import QLineEdit
+            ph_role = getattr(QPalette, "PlaceholderText", None)
+            if ph_role is not None:
+                ph_color = QColor(t["secondary"])
+                for le in w.findChildren(QLineEdit):
+                    pal = le.palette()
+                    if pal.color(ph_role) != ph_color:
+                        pal.setColor(ph_role, ph_color)
+                        le.setPalette(pal)
+        except Exception:
+            pass
 
     _apply(dialog)
     _install_theme_refresh(dialog, _apply)
