@@ -641,11 +641,13 @@ class AddBooksDialog(customs.CustomDialog):
         root.addWidget(hw_frame)
 
         try:
-            from shamela_ext import ui_design_tokens
+            from shamela_ext import ui_design_tokens, ui_motion
             ui_design_tokens.style_dialog_surface(self, role="add_books_dialog")
             ui_design_tokens.style_status_banner(self.lbl_hw_banner, kind="info")
+            ui_motion.attach_tabbar_motion(self.tabs)
             for b in (self.btn_imp_start, self.btn_batch_start, self.btn_conv_start):
                 ui_design_tokens.style_push_button(b, variant="primary")
+                ui_motion.attach_button_motion(b)
             for b in (
                 self.btn_imp_pdf, self.btn_imp_txt, self.btn_imp_pause, self.btn_imp_review, self.btn_imp_open,
                 self.btn_batch_pick_dir, self.btn_batch_rescan, self.btn_batch_select_all, self.btn_batch_clear_sel,

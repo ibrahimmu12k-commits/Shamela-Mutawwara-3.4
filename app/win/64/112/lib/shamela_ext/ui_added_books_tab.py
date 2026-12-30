@@ -171,8 +171,9 @@ def _make_show_added_books_class():
             menu = QMenu(view)
             menu.setLayoutDirection(Qt.RightToLeft)
             try:
-                from shamela_ext import ui_design_tokens
+                from shamela_ext import ui_design_tokens, ui_motion
                 ui_design_tokens.style_context_menu(menu, danger=True)
+                ui_motion.attach_menu_margin_motion(menu, danger=True)
             except Exception:
                 pass
             if len(selected_ids) == 1:

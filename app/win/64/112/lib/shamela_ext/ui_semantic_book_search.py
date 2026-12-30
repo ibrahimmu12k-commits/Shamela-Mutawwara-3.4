@@ -254,12 +254,14 @@ class SemanticBookSearchWidget(W.QWidget):
         self.results_list.itemActivated.connect(self._on_item_activated)
         root.addWidget(self.results_list, 1)
 
-        # Stage 3: Scoped surface and controls styling for SemanticBookSearchWidget
+        # Stage 3/5: Scoped surface, controls styling, and margin motion for SemanticBookSearchWidget
         try:
-            from shamela_ext import ui_design_tokens
+            from shamela_ext import ui_design_tokens, ui_motion
             ui_design_tokens.style_dialog_surface(self, role="semantic_panel")
             ui_design_tokens.style_push_button(self.btn_search, variant="primary")
             ui_design_tokens.style_status_banner(self.concepts_lbl, kind="info")
+            ui_motion.attach_button_motion(self.btn_search)
+            ui_motion.attach_panel_edge_motion(self)
         except Exception:
             traceback.print_exc()
 
@@ -362,13 +364,22 @@ class SemanticBookSearchWidget(W.QWidget):
         pid = lw_item.data(C.Qt.UserRole)["page_id"]
         if not pid:
             return
+        navigated = False
         try:
             if hasattr(self.owner, "goId"):
                 self.owner.goId(int(pid))
+                navigated = True
             elif hasattr(self.owner, "goPageId"):
                 self.owner.goPageId(int(pid))
+                navigated = True
         except Exception:
             traceback.print_exc()
+        if navigated:
+            try:
+                from shamela_ext import ui_motion
+                ui_motion.trigger_arrival_trace(self.results_list)
+            except Exception:
+                pass
 
 
 def _attach_semantic_tab_to_sidebar(sb):

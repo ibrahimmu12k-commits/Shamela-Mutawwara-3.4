@@ -68,8 +68,9 @@ def _attach_context_menu(books_widget):
             menu = QMenu(view)
             menu.setLayoutDirection(Qt.RightToLeft)
             try:
-                from shamela_ext import ui_design_tokens
+                from shamela_ext import ui_design_tokens, ui_motion
                 ui_design_tokens.style_context_menu(menu, danger=False)
+                ui_motion.attach_menu_margin_motion(menu, danger=False)
             except Exception:
                 pass
             if len(inst_items) == 1:

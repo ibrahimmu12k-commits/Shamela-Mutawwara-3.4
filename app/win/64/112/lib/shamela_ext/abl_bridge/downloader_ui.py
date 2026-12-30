@@ -949,8 +949,9 @@ class AhlulbaytDownloadDialog(W.QDialog):
         menu = W.QMenu(self.table)
         menu.setLayoutDirection(C.Qt.RightToLeft)
         try:
-            from shamela_ext import ui_design_tokens
+            from shamela_ext import ui_design_tokens, ui_motion
             ui_design_tokens.style_context_menu(menu, danger=False)
+            ui_motion.attach_menu_margin_motion(menu, danger=False)
         except Exception:
             pass
 
