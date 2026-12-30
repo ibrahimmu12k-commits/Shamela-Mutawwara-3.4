@@ -71,6 +71,7 @@ PALETTE_DARK = {
 
 _HCF_HIGHCONTRASTON = 0x00000001
 _SPI_GETHIGHCONTRAST = 0x0042
+_QSS_CACHE = {}
 
 
 class _HIGHCONTRASTW(ctypes.Structure):
@@ -246,41 +247,46 @@ def style_context_menu(menu, danger=False):
     """Locally style a transient QMenu (preserving creation lifecycle and exec_ position)."""
     if menu is None or not is_design_layer_enabled():
         return
-    t = get_tokens(palette=menu.palette())
+    dark = is_dark_theme(palette=menu.palette())
     role = "ctx_menu_danger" if danger else "ctx_menu"
-    sel_bg = t["danger_bg"] if danger else t["selection"]
-    sel_fg = t["danger"] if danger else t["ink"]
-    # RTL right-hand copper margin line ("هامش المحقّق")
-    margin_accent = t["danger"] if danger else t["copper"]
-    qss = (
-        'QMenu[shamelaRole="%(role)s"] {'
-        '  background-color: %(paper)s;'
-        '  color: %(ink)s;'
-        '  border: 1px solid %(border_strong)s;'
-        '  border-right: 3px solid %(margin_accent)s;'
-        '  border-radius: 6px;'
-        '  padding: 6px 4px;'
-        '}'
-        'QMenu[shamelaRole="%(role)s"]::item {'
-        '  background-color: transparent;'
-        '  color: %(ink)s;'
-        '  padding: 7px 14px 7px 18px;'
-        '  margin: 1px 4px;'
-        '  border-radius: 4px;'
-        '}'
-        'QMenu[shamelaRole="%(role)s"]::item:selected {'
-        '  background-color: %(sel_bg)s;'
-        '  color: %(sel_fg)s;'
-        '}'
-        'QMenu[shamelaRole="%(role)s"]::item:disabled {'
-        '  color: %(disabled_ink)s;'
-        '}'
-        'QMenu[shamelaRole="%(role)s"]::separator {'
-        '  height: 1px;'
-        '  background: %(border)s;'
-        '  margin: 5px 10px;'
-        '}'
-    ) % dict(t, role=role, sel_bg=sel_bg, sel_fg=sel_fg, margin_accent=margin_accent)
+    cache_key = (role, dark)
+    qss = _QSS_CACHE.get(cache_key)
+    if qss is None:
+        t = get_tokens(dark=dark)
+        sel_bg = t["danger_bg"] if danger else t["selection"]
+        sel_fg = t["danger"] if danger else t["ink"]
+        # RTL right-hand copper margin line ("هامش المحقّق")
+        margin_accent = t["danger"] if danger else t["copper"]
+        qss = (
+            'QMenu[shamelaRole="%(role)s"] {'
+            '  background-color: %(paper)s;'
+            '  color: %(ink)s;'
+            '  border: 1px solid %(border_strong)s;'
+            '  border-right: 3px solid %(margin_accent)s;'
+            '  border-radius: 6px;'
+            '  padding: 6px 4px;'
+            '}'
+            'QMenu[shamelaRole="%(role)s"]::item {'
+            '  background-color: transparent;'
+            '  color: %(ink)s;'
+            '  padding: 7px 14px 7px 18px;'
+            '  margin: 1px 4px;'
+            '  border-radius: 4px;'
+            '}'
+            'QMenu[shamelaRole="%(role)s"]::item:selected {'
+            '  background-color: %(sel_bg)s;'
+            '  color: %(sel_fg)s;'
+            '}'
+            'QMenu[shamelaRole="%(role)s"]::item:disabled {'
+            '  color: %(disabled_ink)s;'
+            '}'
+            'QMenu[shamelaRole="%(role)s"]::separator {'
+            '  height: 1px;'
+            '  background: %(border)s;'
+            '  margin: 5px 10px;'
+            '}'
+        ) % dict(t, role=role, sel_bg=sel_bg, sel_fg=sel_fg, margin_accent=margin_accent)
+        _QSS_CACHE[cache_key] = qss
     _apply_scoped_qss(menu, "shamelaRole", role, qss)
 
 

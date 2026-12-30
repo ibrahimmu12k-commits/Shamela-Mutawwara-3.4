@@ -70,7 +70,7 @@ def _make_overlay_class():
             super(_MarginOverlay, self).__init__(parent)
             self.setAttribute(C.Qt.WA_TransparentForMouseEvents, True)
             self.setAttribute(C.Qt.WA_NoSystemBackground, True)
-            self.setAttribute(C.Qt.WA_TranslucentBackground, True)
+            self.setAutoFillBackground(False)
             self.setFocusPolicy(C.Qt.NoFocus)
             self._progress = 0.0
             self._mode = "none"  # 'hover' | 'press' | 'menu' | 'panel' | 'arrival' | 'tongue'
