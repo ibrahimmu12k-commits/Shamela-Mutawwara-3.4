@@ -88,7 +88,16 @@ def _make_overlay_class():
 
         def _on_val(self, val):
             if self._mode == "tongue":
+                prev = self._tongue_rect
                 self._tongue_rect = val
+                dirty = None
+                if isinstance(prev, C.QRectF) and isinstance(val, C.QRectF):
+                    dirty = prev.united(val).toAlignedRect().adjusted(-2, -2, 2, 2)
+                elif isinstance(val, C.QRectF):
+                    dirty = val.toAlignedRect().adjusted(-2, -2, 2, 2)
+                if dirty is not None and not dirty.isEmpty():
+                    self.update(dirty)
+                    return
             else:
                 try:
                     self._progress = float(val)
@@ -150,8 +159,9 @@ def _make_overlay_class():
                 self.raise_()
                 self.update()
                 return
-            self.show()
-            self.raise_()
+            if not self.isVisible():
+                self.show()
+                self.raise_()
             self._anim.setDuration(int(duration_ms))
             self._anim.setEasingCurve(C.QEasingCurve.OutCubic)
             self._anim.setStartValue(cur)
