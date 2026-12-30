@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "shamela-library",
+  "version": "3.4.0",
+  "description": "البحث والقراءة والتوثيق العلمي في المكتبة الشاملة المطورة المحلية.",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "المكتبة الشاملة",
+        "shortDescription": "البحث في الكتب المحلية وتوثيق النصوص",
+        "longDescription": "البحث الحرفي والصرفي والدلالي وقراءة الصفحات والتوثيق العلمي في المكتبة الشاملة المطورة المحلية دون رفع الكتب.",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "brandColor": "#125b55",
+        "defaultPrompt": [
+          "استخدم إضافة المكتبة الشاملة وحدها، واستدعِ أداة health_check، ثم أخبرني بحالة خادم المكتبة وعدد الكتب المتاحة."
+        ]
+      }
+    }
+  }
+}

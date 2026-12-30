@@ -1,0 +1,267 @@
+{
+  "maps": {
+    "500001": 20,
+    "500002": 14,
+    "500003": 25,
+    "500004": 102,
+    "500005": 18,
+    "500006": 14,
+    "500007": 2,
+    "500008": 24,
+    "108085": 288,
+    "103249": 4464
+  },
+  "tools": {
+    "health_check": {
+      "error": false,
+      "seconds": 0.016,
+      "bytes": 751,
+      "fields": [
+        "status",
+        "mode",
+        "server_name",
+        "server_version",
+        "shamela_home",
+        "master_version",
+        "ready_books_on_disk",
+        "lucene_page_docs",
+        "lucene_title_docs"
+      ]
+    },
+    "library_stats": {
+      "error": false,
+      "seconds": 0.016,
+      "bytes": 737,
+      "fields": [
+        "ready_books_searchable",
+        "catalog_books_not_downloaded_unindexed",
+        "total_catalog_entries",
+        "books_with_local_pdf",
+        "custom_added_books_ready",
+        "custom_books_in_progress_excluded",
+        "total_categories",
+        "total_authors",
+        "indexed_pages_count"
+      ]
+    },
+    "list_categories": {
+      "error": false,
+      "seconds": 0.015,
+      "bytes": 6141,
+      "fields": [
+        "total_categories",
+        "categories"
+      ]
+    },
+    "list_authors": {
+      "error": false,
+      "seconds": 0.016,
+      "bytes": 1343,
+      "fields": [
+        "total_matching_authors",
+        "returned_count",
+        "is_complete",
+        "next_cursor",
+        "authors"
+      ]
+    },
+    "list_books": {
+      "error": false,
+      "seconds": 0.0,
+      "bytes": 6533,
+      "fields": [
+        "total_matching_books",
+        "returned_count",
+        "custom_books_in_progress_excluded",
+        "is_complete",
+        "next_cursor",
+        "books"
+      ]
+    },
+    "get_book_info": {
+      "error": false,
+      "seconds": 0.125,
+      "bytes": 3420,
+      "fields": [
+        "security_boundary",
+        "security_notice",
+        "data"
+      ]
+    },
+    "get_book_toc": {
+      "error": false,
+      "seconds": 0.016,
+      "bytes": 2030,
+      "fields": [
+        "security_boundary",
+        "security_notice",
+        "data"
+      ]
+    },
+    "search_exact": {
+      "error": false,
+      "seconds": 0.281,
+      "bytes": 56087,
+      "fields": [
+        "security_boundary",
+        "security_notice",
+        "data"
+      ]
+    },
+    "search_expanded": {
+      "error": false,
+      "seconds": 0.172,
+      "bytes": 59910,
+      "fields": [
+        "security_boundary",
+        "security_notice",
+        "data"
+      ]
+    },
+    "search": {
+      "error": false,
+      "seconds": 0.078,
+      "bytes": 29706,
+      "fields": [
+        "results",
+        "coverage",
+        "security_notice"
+      ]
+    },
+    "fetch": {
+      "error": false,
+      "seconds": 0.031,
+      "bytes": 3231,
+      "fields": [
+        "id",
+        "title",
+        "text",
+        "url",
+        "metadata"
+      ]
+    },
+    "get_page": {
+      "error": false,
+      "seconds": 0.016,
+      "bytes": 3106,
+      "fields": [
+        "security_boundary",
+        "security_notice",
+        "data"
+      ]
+    },
+    "get_context_window": {
+      "error": false,
+      "seconds": 0.015,
+      "bytes": 13711,
+      "fields": [
+        "security_boundary",
+        "security_notice",
+        "data"
+      ]
+    },
+    "get_book_chunk": {
+      "error": false,
+      "seconds": 0.016,
+      "bytes": 9770,
+      "fields": [
+        "security_boundary",
+        "security_notice",
+        "data"
+      ]
+    },
+    "get_citation": {
+      "error": false,
+      "seconds": 0.0,
+      "bytes": 1203,
+      "fields": [
+        "formatted_arabic_citation",
+        "book_id",
+        "book_name",
+        "author_name",
+        "author_death",
+        "category_name",
+        "edition",
+        "part",
+        "printed_page",
+        "page_id",
+        "pdf_page",
+        "has_local_pdf"
+      ]
+    },
+    "verify_source": {
+      "error": false,
+      "seconds": 0.016,
+      "bytes": 1544,
+      "fields": [
+        "security_boundary",
+        "security_notice",
+        "data"
+      ]
+    }
+  },
+  "catalog": [
+    4830,
+    8
+  ],
+  "indexes": {
+    "author": [
+      17,
+      171765
+    ],
+    "aya": [
+      16,
+      1635826
+    ],
+    "book": [
+      27,
+      1853197
+    ],
+    "esnad": [
+      7,
+      163579
+    ],
+    "page": [
+      22,
+      17813932
+    ],
+    "s_author": [
+      17,
+      70765
+    ],
+    "s_book": [
+      23,
+      373563
+    ],
+    "title": [
+      4,
+      337331
+    ]
+  },
+  "discovery_seconds": 13.218,
+  "path_disclosed": true,
+  "search_link": true,
+  "fetch_link": true,
+  "get_citation_missing": {
+    "is_error": false,
+    "PAGE_NOT_FOUND": false,
+    "digest": false,
+    "citation": true
+  },
+  "verify_source_missing": {
+    "is_error": false,
+    "PAGE_NOT_FOUND": false,
+    "digest": true,
+    "citation": false
+  },
+  "get_page_missing": {
+    "is_error": true,
+    "PAGE_NOT_FOUND": false,
+    "digest": false,
+    "citation": false
+  },
+  "fixture_differences": [
+    "database/user/custom_books_ext.db-wal",
+    "database/user/custom_books_ext.db-shm"
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "server": "shamela_probe",
+    "synthetic": true,
+    "local_ephemeral_thread": true
+  },
+  {
+    "server": "shamela_probe",
+    "synthetic": true,
+    "local_ephemeral_thread": true
+  }
+]

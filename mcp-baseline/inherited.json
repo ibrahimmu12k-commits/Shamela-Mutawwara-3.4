@@ -1,0 +1,88 @@
+{
+  "get_page103249": {
+    "isError": false,
+    "fields": [
+      "book_id",
+      "book_name",
+      "author_name",
+      "author_death",
+      "category_name",
+      "edition",
+      "part",
+      "printed_page",
+      "page_id",
+      "pdf_page",
+      "chapter_heading"
+    ],
+    "values": {
+      "printed_page": 1,
+      "pdf_page": null,
+      "page_id": 49,
+      "part": "1"
+    }
+  },
+  "get_citation103249": {
+    "isError": false,
+    "fields": [
+      "formatted_arabic_citation",
+      "book_id",
+      "book_name",
+      "author_name",
+      "author_death",
+      "category_name",
+      "edition",
+      "part",
+      "printed_page",
+      "page_id",
+      "pdf_page",
+      "has_local_pdf"
+    ],
+    "values": {
+      "printed_page": 1,
+      "pdf_page": null,
+      "page_id": 49,
+      "part": "1"
+    }
+  },
+  "search_expanded": {
+    "isError": false,
+    "fields": [
+      "query",
+      "search_mode",
+      "coverage",
+      "results"
+    ],
+    "values": {}
+  },
+  "get_book_info108085": {
+    "isError": false,
+    "fields": [
+      "book_id",
+      "book_name",
+      "category_id",
+      "category_name",
+      "author_id",
+      "author_name",
+      "author_death",
+      "major_ondisk",
+      "minor_ondisk",
+      "has_local_pdf",
+      "edition",
+      "citation_name",
+      "readiness_status",
+      "total_pages_on_disk",
+      "parts",
+      "toc_headings_count",
+      "bibliography_card",
+      "is_custom_added"
+    ],
+    "values": {
+      "total_pages_on_disk": 288
+    }
+  },
+  "get_book_info500008": {
+    "isError": true,
+    "fields": [],
+    "values": {}
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "binary_sha256_pinning": true,
+  "tunnel_id_regex": true,
+  "special_paths_tested_with_doctor": 6,
+  "duplicate_tunnel_lock": true,
+  "health_monitor_states_and_security": true,
+  "supervisor_tunnel_lifecycle_zero_leak": true,
+  "cloud_live_chatgpt_web": "غير متحقق منه (غياب بيانات اعتماد نفق OpenAI حية في الجلسة)"
+}

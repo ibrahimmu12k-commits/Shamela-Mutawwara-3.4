@@ -1,0 +1,20 @@
+{
+  "selective_merge_and_removal": true,
+  "codex_e2e": {
+    "codex_cli": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1218.14179.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+    "codex_server_name": "shamela",
+    "tools_count": 16,
+    "supervisor_verified": true,
+    "search_hits_returned": 3,
+    "citation_pdf_page": 49,
+    "gui_full_restart_verified": false,
+    "gui_full_restart_note": "غير متحقق منه (نافذة تطبيق ChatGPT الرسومية للمستخدم مفتوحة؛ يُمنع إغلاقها قسراً وفق الضوابط الهندسية)"
+  },
+  "user_profile_plugin_prepared": {
+    "verified": true,
+    "plugin_name": "shamela-library",
+    "plugin_version": "3.4.0",
+    "marketplace_name": "local-personal-plugins",
+    "other_plugins_count": 0
+  }
+}

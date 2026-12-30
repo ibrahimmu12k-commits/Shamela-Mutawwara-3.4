@@ -1,0 +1,34 @@
+{
+  "parity_cases": [
+    {
+      "book_id": 500004,
+      "query": "الاستصحاب واليقين السابق والشك اللاحق",
+      "total_hits": 50,
+      "parity_100_pct": true
+    },
+    {
+      "book_id": 500004,
+      "query": "حجية خبر الواحد",
+      "total_hits": 52,
+      "parity_100_pct": true
+    },
+    {
+      "book_id": 500001,
+      "query": "الصلاة والطهارة",
+      "total_hits": 1,
+      "parity_100_pct": true
+    },
+    {
+      "book_id": 103249,
+      "query": "\"الطهارة\" أو \"التيمم\"",
+      "total_hits": 32,
+      "parity_100_pct": true
+    }
+  ],
+  "cancellation_verified": true,
+  "timeout_partial_coverage_verified": true,
+  "wire_17_tools": {
+    "tools_registered": 17,
+    "paginated_semantic_hits": 32
+  }
+}

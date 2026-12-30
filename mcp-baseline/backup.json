@@ -1,0 +1,13 @@
+{
+ "app/win/64/112/lib/shamela_ext/bootstrap.py": "29903ffbe3559ec39dc4b32d39d5067dada57f79065c4c21f9c45702b2b18a18",
+ "app/win/64/112/lib/shamela_ext/mcp_cred_store.py": "905bf20471d0809a0b0b9794ce258558c699cf39a9017e5edb0190b8a0d451bf",
+ "app/win/64/112/lib/shamela_ext/ui_mcp_intelligence.py": "2f2dbc8180cbadd3755da27ab0f42c239e3154e1352469a6757fa29060e0a583",
+ "ARCHITECTURE_AND_LICENSES_AR.md": "acd7593bf49d664d7808394896383c60e68c3f48379c41052232ac62b6c17875",
+ "CHATGPT_MCP_GUIDE_AR.md": "9b90775aa3b785f1a8883742b12697bbfe8e9b18f0ba38dfaa881054bf6280e4",
+ "ext_runtime/src/mcp_cred_store.py": "905bf20471d0809a0b0b9794ce258558c699cf39a9017e5edb0190b8a0d451bf",
+ "ext_runtime/src/shamela_mcp_server.py": "5db65ec421e87b5188adb81431434e55845c0fae37deb34d0993a33198403fc1",
+ "ext_runtime/src/start_shamela_tunnel.py": "2b2b5a543ab69b3fa5d1d32548391b5143e827c1d1bda568f66dec7504284642",
+ "HANDOFF.md": "eaa9ea600afa4f4f6669db2aecd874073b906292153d10d2e84d84eea89af823",
+ "README.md": "3d56315f33eb3661157868fba47c5753e80c03896a2893155815c54e0fec5ab8",
+ "Setup-And-Launch.cmd": "d965a197cd066e230f2ca68eaa6ca82451d6169be2562a1dcbd0d52008ad68c1"
+}

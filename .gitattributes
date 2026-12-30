@@ -1,0 +1,16 @@
+# Treat ALL files as binary by default to prevent ANY corruption of SQLite DBs, Lucene segments, DLLs, EXEs, JARs, ONNX, or PYDs!
+* -text
+# Explicitly mark pure source/text/script files
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+ext_runtime/ocr_core/models/turath/layout.onnx filter=lfs diff=lfs merge=lfs -text

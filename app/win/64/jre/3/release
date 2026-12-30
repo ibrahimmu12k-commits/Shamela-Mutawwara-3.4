@@ -1,0 +1,5 @@
+JAVA_VERSION="25.0.4.1"
+MODULES="java.base java.datatransfer java.xml java.prefs java.desktop java.logging java.management jdk.charsets jdk.incubator.vector jdk.localedata jdk.management"
+IMPLEMENTOR="BellSoft"
+JAVA_RUNTIME_VERSION="25.0.4.1+1-LTS"
+OS_ARCH="x86_64"
