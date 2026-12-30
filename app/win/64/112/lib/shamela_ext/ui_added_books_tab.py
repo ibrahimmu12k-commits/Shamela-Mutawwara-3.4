@@ -97,6 +97,11 @@ def _make_show_added_books_class():
             if view is not None:
                 view.setContextMenuPolicy(Qt.CustomContextMenu)
                 view.customContextMenuRequested.connect(self._on_context_menu)
+            try:
+                from shamela_ext import ui_design_tokens
+                ui_design_tokens.style_dialog_surface(self, role="added_books_surface")
+            except Exception:
+                traceback.print_exc()
 
         def setSource(self, keep_position=False):
             if not self._ready:
@@ -273,6 +278,14 @@ def _attach_added_books_tab(select_widget):
 
     group.addButton(btn)
     toolbar.addButton(btn)
+    # Stage 3: Style tab buttons with consistent accent tongue before FittingToolBar.measureModes()
+    try:
+        from shamela_ext import ui_design_tokens
+        for tb_btn in list(group.buttons()):
+            if tb_btn is not None:
+                ui_design_tokens.style_sidebar_tab_button(tb_btn, vertical_indicator=False)
+    except Exception:
+        traceback.print_exc()
     if hasattr(toolbar, "measureModes"):
         try:
             toolbar.measureModes()

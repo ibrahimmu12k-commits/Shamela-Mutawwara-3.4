@@ -254,6 +254,15 @@ class SemanticBookSearchWidget(W.QWidget):
         self.results_list.itemActivated.connect(self._on_item_activated)
         root.addWidget(self.results_list, 1)
 
+        # Stage 3: Scoped surface and controls styling for SemanticBookSearchWidget
+        try:
+            from shamela_ext import ui_design_tokens
+            ui_design_tokens.style_dialog_surface(self, role="semantic_panel")
+            ui_design_tokens.style_push_button(self.btn_search, variant="primary")
+            ui_design_tokens.style_status_banner(self.concepts_lbl, kind="info")
+        except Exception:
+            traceback.print_exc()
+
     def setBook(self, book_id):
         if self.book_id == book_id:
             return
@@ -402,6 +411,13 @@ def _attach_semantic_tab_to_sidebar(sb):
             # Pin titleButton, searchButton, AND semanticButton so they never collapse into overflow!
             overflow = ordered[: insert_at + 1 : -1] if len(ordered) > insert_at + 1 else []
             row.fill(ordered + [0], overflow=overflow)
+            try:
+                from shamela_ext import ui_design_tokens
+                for sb_btn in ordered:
+                    if sb_btn is not None and getattr(sb_btn, "_icon_path", None) != ":/icons/annotation.png":
+                        ui_design_tokens.style_sidebar_tab_button(sb_btn, vertical_indicator=False)
+            except Exception:
+                traceback.print_exc()
             return
         except Exception:
             traceback.print_exc()
@@ -413,6 +429,11 @@ def _attach_semantic_tab_to_sidebar(sb):
             row.addWidget(btn)
         elif row.layout() is not None:
             row.layout().addWidget(btn)
+    try:
+        from shamela_ext import ui_design_tokens
+        ui_design_tokens.style_sidebar_tab_button(btn, vertical_indicator=False)
+    except Exception:
+        traceback.print_exc()
 
 
 def install_semantic_book_search():

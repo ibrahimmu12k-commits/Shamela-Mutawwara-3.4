@@ -131,10 +131,14 @@ def _customize_main_window(window):
             victim.setVisible(False)
     buttons.insert(min(insert_pos, len(buttons)), add_books_btn)
 
-    # Stage 2 static sample: locally style the Add Books button after customization completes.
+    # Stage 2/3: Locally style visible main toolbar buttons after customization completes,
+    # preserving _icon_path, objectName, hidden objects, shortcuts, and show_main_toolbar_text.
     try:
         from shamela_ext import ui_design_tokens
-        ui_design_tokens.style_toolbar_button(add_books_btn, is_add_books=True)
+        for b in list(buttons):
+            if b is None or b.isHidden():
+                continue
+            ui_design_tokens.style_toolbar_button(b, is_add_books=(b is add_books_btn))
     except Exception:
         traceback.print_exc()
 
